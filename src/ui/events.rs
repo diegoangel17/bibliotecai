@@ -50,17 +50,11 @@ pub fn paste_mod(app: &mut App, content: &String) {
     let cleaned_content = content.replace(['\n', '\r'], "");
     match app.mode {
         InputMode::Insert => {
-            app.chat_input
-                .content
-                .insert_str(app.chat_input.cursor_position, &cleaned_content);
-            app.chat_input.cursor_position += cleaned_content.chars().count();
+            app.chat_input.insert_str(&cleaned_content);
         }
         InputMode::AddBookPopup => {
             // Hacemos lo mismo para el popup
-            app.popup_input
-                .content
-                .insert_str(app.popup_input.cursor_position, &cleaned_content);
-            app.popup_input.cursor_position += cleaned_content.chars().count();
+            app.popup_input.insert_str(&cleaned_content);
         }
         _ => {}
     }
